@@ -41,6 +41,8 @@ def build(configuration: dict) -> str:
     ]
     location = configuration["starting_location"]
     lines.append(f"start_location\t{location['level']}\t{location['spawner']}")
+    if location["spawner"] != -1:
+        lines.append("start\tabilities/map\t1")
     for item, quantity in configuration["starting_items"].items():
         lines.append(f"start\t{item}\t{quantity}")
     for pickup in configuration["pickups"]:
